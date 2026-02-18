@@ -24,10 +24,13 @@ A simple and clean To-Do List mobile application built with React Native and Exp
 ![Light Mode 1](screenshots/todo.light1.png)
 ![Light Mode 2](screenshots/todo.light2.png)
 ![Light Mode 3](screenshots/todo.light3.png)
+![Light Mode 4](screenshots/todo.light4.png)
+![Light Mode 5](screenshots/todo.light5.png)
 
 ### Dark Mode
 ![Dark Mode 1](screenshots/todo.dark.png)
 ![Dark Mode 2](screenshots/todo.dark1.png)
+![Dark Mode 3](screenshots/todo.dark3.png)
 
 ## Technical Stack
 
