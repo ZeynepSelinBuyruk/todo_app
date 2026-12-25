@@ -1,216 +1,69 @@
-# Todo App - React Native
+# Todo App
 
-A simple and clean To-Do List mobile application built with React Native and Expo SDK 54. This app allows users to manage their daily tasks with full CRUD functionality and works seamlessly with Expo Go.
+A mobile to-do list built with React Native and Expo. Tasks are stored on the phone, so the app works without an account or a server.
+
+<table>
+  <tr>
+    <td><img src="screenshots/todo.light5.png" alt="Task list in light mode"></td>
+    <td><img src="screenshots/todo.light2.png" alt="Editing a task"></td>
+    <td><img src="screenshots/todo.light3.png" alt="Search results"></td>
+    <td><img src="screenshots/todo.dark.png" alt="Task list in dark mode"></td>
+  </tr>
+  <tr>
+    <td align="center">Task list</td>
+    <td align="center">Editing</td>
+    <td align="center">Search</td>
+    <td align="center">Dark mode</td>
+  </tr>
+</table>
 
 ## Features
 
-### Core Features
-- **Add Tasks**: Create new tasks with title and optional description
-- **View Tasks**: See all your tasks in a scrollable list
-- **Complete Tasks**: Mark tasks as completed with a checkbox
-- **Edit Tasks**: Modify existing tasks
-- **Delete Tasks**: Remove tasks with confirmation dialog
-- **Local Storage**: All tasks are saved locally using AsyncStorage
+- Add, edit, complete and delete tasks, with a confirmation before deleting
+- Give each task a category: Work, School or Personal
+- Search by title, description or category
+- Switch between light and dark mode
+- Tasks are still there after the app is closed
 
-### Bonus Features
-- **Dark Mode**: Toggle between light and dark themes
-- **Search**: Filter tasks by title or description
-- **Clean UI**: Simple and intuitive user interface
-- **Persistent Data**: Tasks are automatically saved
+## Built with
 
-## Screenshots
+- React Native 0.81 and React 19
+- Expo SDK 54
+- AsyncStorage for saving tasks on the phone
 
-### Light Mode
-![Light Mode 1](screenshots/todo.light1.png)
-![Light Mode 2](screenshots/todo.light2.png)
-![Light Mode 3](screenshots/todo.light3.png)
-![Light Mode 4](screenshots/todo.light4.png)
-![Light Mode 5](screenshots/todo.light5.png)
+## Run it
 
-### Dark Mode
-![Dark Mode 1](screenshots/todo.dark.png)
-![Dark Mode 2](screenshots/todo.dark1.png)
-![Dark Mode 3](screenshots/todo.dark3.png)
-
-## Technical Stack
-
-- **Framework**: React Native
-- **Platform**: Expo SDK 54
-- **State Management**: React Hooks (useState, useEffect)
-- **Local Storage**: AsyncStorage
-- **UI Components**: React Native core components
-
-## Prerequisites
-
-Before you begin, ensure you have the following installed:
-- Node.js (v16 or newer)
-- npm or yarn
-- Expo Go app on your mobile device (iOS or Android)
-
-## Installation & Setup
-
-Follow these steps to run the app:
-
-### 1. Install Dependencies
-
-Open a terminal in the project directory and run:
+You need Node.js 20.19.4 or newer.
 
 ```bash
+git clone https://github.com/ZeynepSelinBuyruk/todo_app.git
+cd todo_app
 npm install
-```
-
-or if you use yarn:
-
-```bash
-yarn install
-```
-
-### 2. Start the Development Server
-
-```bash
 npm start
 ```
 
-or:
+**On an Android phone:** install the Expo Go build for SDK 54 from [expo.dev/go](https://expo.dev/go), then scan the QR code in the terminal. The version in Google Play only opens projects on the newest SDK. The phone and the computer must be on the same Wi-Fi network.
 
-```bash
-npx expo start
-```
+**On a computer:** `npm run android` opens the app in an Android emulator, and `npm run ios` in the iOS simulator on a Mac.
 
-### 3. Run on Your Device
+## How it works
 
-After starting the development server:
+The whole app is one component in `App.js`, with its state in React hooks. Each change to the task list is written to AsyncStorage as JSON, and the list is read back when the app starts.
 
-1. **Install Expo Go** on your mobile device:
-   - iOS: Download from App Store
-   - Android: Download from Google Play Store
+A task looks like this:
 
-2. **Scan the QR Code**:
-   - iOS: Open the Camera app and scan the QR code shown in the terminal
-   - Android: Open the Expo Go app and scan the QR code
-
-3. The app will load and run on your device!
-
-## Usage Guide
-
-### Adding a Task
-1. Enter a task title in the "Task title..." field
-2. Optionally add a description in the "Description..." field
-3. Tap the "Add Task" button
-4. Your task will appear at the top of the list
-
-### Completing a Task
-- Tap the checkbox next to any task to mark it as completed
-- Completed tasks will have a checkmark and strikethrough text
-- Tap again to mark as incomplete
-
-### Editing a Task
-1. Tap the "Edit" button on any task
-2. A modal will open with the current task details
-3. Modify the title or description
-4. Tap "Save" to update or "Cancel" to discard changes
-
-### Deleting a Task
-1. Tap the "Delete" button on any task
-2. Confirm the deletion in the alert dialog
-3. The task will be permanently removed
-
-### Searching Tasks
-- Use the search bar at the top to filter tasks
-- Search works on both titles and descriptions
-- Results update in real-time as you type
-
-### Dark Mode
-- Tap the toggle switch in the header
-- The theme will switch immediately
-- Your preference persists during the session
-
-## Project Structure
-
-```
-todo_app/
-├── App.js                 # Main application component
-├── app.json              # Expo configuration
-├── package.json          # Dependencies and scripts
-├── babel.config.js       # Babel configuration
-└── README.md            # This file
-```
-
-## Key Implementation Details
-
-### State Management
-- Uses React Hooks for local state management
-- `useState` for component state
-- `useEffect` for side effects (loading/saving data)
-
-### Data Persistence
-- AsyncStorage for local data storage
-- Automatic save on every task change
-- Data loaded on app startup
-
-### Task Structure
-```javascript
+```js
 {
-  id: "unique_timestamp",
-  title: "Task title",
-  description: "Optional description",
-  completed: false,
-  createdAt: "ISO_timestamp"
+  id: '1771423200000', // time of creation
+  title: 'Go grocery shopping',
+  description: 'Buy milk and bread',
+  category: 'Personal',
+  completed: false
 }
 ```
 
-## Troubleshooting
+## Ideas for later
 
-### App doesn't load
-- Ensure you're on the same Wi-Fi network as your computer
-- Try restarting the Expo development server
-- Clear Expo Go cache and reload
-
-### Changes don't appear
-- Shake your device to open the developer menu
-- Tap "Reload" to refresh the app
-
-### AsyncStorage errors
-- The app will still work but data won't persist
-- Check console for specific error messages
-
-## Development
-
-### Running on different platforms
-
-**Android Emulator:**
-```bash
-npm run android
-```
-
-**iOS Simulator (Mac only):**
-```bash
-npm run ios
-```
-
-**Web Browser:**
-```bash
-npm run web
-```
-
-## Future Enhancements
-
-Possible future features:
-- Task categories/tags
-- Priority levels
 - Due dates and reminders
-- Task sorting options
-- Export/import functionality
-- Cloud synchronization
-
-## License
-
-This project is open source and available for educational purposes.
-
-## Author
-
-Created as a simple To-Do List mobile app demonstration.
-
----
-
-**Note**: This app is designed to work with Expo Go and doesn't require any complex setup or native builds. Simply install dependencies and scan the QR code to run!
+- Sorting and priorities
+- Remembering the chosen theme
