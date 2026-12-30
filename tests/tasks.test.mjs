@@ -6,9 +6,11 @@ import {
   createTask,
   filterByCategory,
   filterByStatus,
+  isOverdue,
   isValidDate,
   removeTask,
   searchTasks,
+  today,
   toggleTask,
   updateTask,
 } from '../src/tasks.js';
@@ -70,4 +72,13 @@ test('a task needs a title, the due date is optional', () => {
   assert.equal(checkTask({ title: 'Read', dueDate: '' }), null);
   assert.equal(checkTask({ title: ' ', dueDate: '' }), 'Enter a title');
   assert.match(checkTask({ title: 'Read', dueDate: 'tomorrow' }), /YYYY-MM-DD/);
+});
+
+test('a task is overdue from the day after its due date', () => {
+  const task = { dueDate: '2026-03-15', completed: false };
+  assert.equal(isOverdue(task, '2026-03-15'), false);
+  assert.equal(isOverdue(task, '2026-03-16'), true);
+  assert.equal(isOverdue({ ...task, completed: true }, '2026-03-16'), false);
+  assert.equal(isOverdue({ completed: false }, '2026-03-16'), false);
+  assert.equal(today(new Date(2026, 2, 5)), '2026-03-05');
 });

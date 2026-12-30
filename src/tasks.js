@@ -11,6 +11,17 @@ export const isValidDate = (text) => {
   return !isNaN(date) && date.toISOString().startsWith(text); // refuses 2026-02-30
 };
 
+// Today on this phone, in the same form as a due date
+export const today = (now = new Date()) =>
+  [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-');
+
+export const isOverdue = (task, day = today()) =>
+  Boolean(task.dueDate) && !task.completed && task.dueDate < day;
+
 // Returns what is wrong with the values, or null when they can be saved
 export const checkTask = ({ title, dueDate }) => {
   if (!title.trim()) return 'Enter a title';

@@ -1,8 +1,10 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { defaultCategory } from '../tasks';
+import { defaultCategory, isOverdue } from '../tasks';
 
 export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
+  const overdue = isOverdue(task);
+
   return (
     <View
       style={[
@@ -50,8 +52,14 @@ export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
           <Text style={{ color: theme.textSecondary, fontSize: 12 }}>{task.category || defaultCategory}</Text>
         </View>
         {task.dueDate ? (
-          <Text style={{ color: theme.textSecondary, fontSize: 13, marginTop: 4 }}>
-            Due {task.dueDate}
+          <Text
+            style={{
+              color: overdue ? theme.deleteButton : theme.textSecondary,
+              fontSize: 13,
+              marginTop: 4,
+            }}
+          >
+            {overdue ? 'Overdue since' : 'Due'} {task.dueDate}
           </Text>
         ) : null}
         {task.description ? (
