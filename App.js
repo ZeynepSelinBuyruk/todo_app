@@ -121,55 +121,57 @@ export default function App() {
         />
       </View>
 
-      <View style={{ paddingHorizontal: 15, paddingTop: 10 }}>
-        <TextInput
-          style={[
-            shared.input,
-            {
-              backgroundColor: theme.inputBackground,
-              color: theme.text,
-              borderColor: theme.border,
-            },
-          ]}
-          placeholder="Search..."
-          placeholderTextColor={theme.textSecondary}
-          value={search}
-          onChangeText={setSearch}
-        />
-      </View>
-
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        style={{ paddingHorizontal: 15, paddingVertical: 10 }}
+        style={{ flex: 1 }}
       >
-        <TaskFields values={newTask} onChange={setNewTask} theme={theme} />
-        <TouchableOpacity
-          style={[shared.button, { backgroundColor: theme.primary }]}
-          onPress={addTask}
-        >
-          <Text style={shared.buttonText}>Add Task</Text>
-        </TouchableOpacity>
+        <FlatList
+          ListHeaderComponent={
+            <>
+              <TextInput
+                style={[
+                  shared.input,
+                  {
+                    backgroundColor: theme.inputBackground,
+                    color: theme.text,
+                    borderColor: theme.border,
+                  },
+                ]}
+                placeholder="Search..."
+                placeholderTextColor={theme.textSecondary}
+                value={search}
+                onChangeText={setSearch}
+              />
+              <TaskFields values={newTask} onChange={setNewTask} theme={theme} />
+              <TouchableOpacity
+                style={[shared.button, { backgroundColor: theme.primary }]}
+                onPress={addTask}
+              >
+                <Text style={shared.buttonText}>Add Task</Text>
+              </TouchableOpacity>
+            </>
+          }
+          keyboardShouldPersistTaps="handled"
+          data={filtered}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <TaskItem
+              task={item}
+              theme={theme}
+              onToggle={() => setTasks(toggleTask(tasks, item.id))}
+              onEdit={() => setEditingTask(item)}
+              onDelete={() => deleteTask(item.id)}
+            />
+          )}
+          style={{ flex: 1 }}
+          contentContainerStyle={{ paddingHorizontal: 15, paddingVertical: 10 }}
+          ListEmptyComponent={
+            <Text style={[{ textAlign: 'center', marginTop: 20 }, { color: theme.textSecondary }]}>
+              {search ? 'No tasks found' : 'No tasks yet'}
+            </Text>
+          }
+        />
       </KeyboardAvoidingView>
-
-      <FlatList
-        data={filtered}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <TaskItem
-            task={item}
-            theme={theme}
-            onToggle={() => setTasks(toggleTask(tasks, item.id))}
-            onEdit={() => setEditingTask(item)}
-            onDelete={() => deleteTask(item.id)}
-          />
-        )}
-        style={{ flex: 1, paddingHorizontal: 15, paddingVertical: 10 }}
-        ListEmptyComponent={
-          <Text style={[{ textAlign: 'center', marginTop: 20 }, { color: theme.textSecondary }]}>
-            {search ? 'No tasks found' : 'No tasks yet'}
-          </Text>
-        }
-      />
 
       {editingTask && (
         <EditTaskModal
