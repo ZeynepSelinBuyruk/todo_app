@@ -125,12 +125,19 @@ export default function App() {
   const filtering =
     search !== '' || status !== 'All' || categoryFilter !== allCategories;
 
+  const activeCount = filterByStatus(tasks, 'Active').length;
+
   const theme = dark ? darkTheme : lightTheme;
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]}>
       <View style={[styles.header, { backgroundColor: theme.headerBackground }]}>
-        <Text style={[styles.title, { color: theme.text }]}>My Tasks</Text>
+        <View>
+          <Text style={[styles.title, { color: theme.text }]}>My Tasks</Text>
+          <Text style={{ color: theme.textSecondary }}>
+            {activeCount === 1 ? '1 task left' : `${activeCount} tasks left`}
+          </Text>
+        </View>
         <Switch
           value={dark}
           onValueChange={changeTheme}
