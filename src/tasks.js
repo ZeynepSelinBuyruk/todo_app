@@ -24,6 +24,11 @@ export const toggleTask = (tasks, id) =>
 
 export const removeTask = (tasks, id) => tasks.filter((t) => t.id !== id);
 
+export const statuses = ['All', 'Active', 'Done'];
+
+export const filterByStatus = (tasks, status) =>
+  status === 'All' ? tasks : tasks.filter((t) => t.completed === (status === 'Done'));
+
 export const searchTasks = (tasks, text) => {
   const search = text.trim().toLowerCase();
   return tasks.filter(

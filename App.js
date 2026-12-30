@@ -14,6 +14,7 @@ import {
   StatusBar,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ChipRow from './src/components/ChipRow';
 import EditTaskModal from './src/components/EditTaskModal';
 import TaskFields from './src/components/TaskFields';
 import TaskItem from './src/components/TaskItem';
@@ -21,8 +22,10 @@ import { shared } from './src/styles';
 import {
   createTask,
   defaultCategory,
+  filterByStatus,
   removeTask,
   searchTasks,
+  statuses,
   toggleTask,
   updateTask,
 } from './src/tasks';
@@ -37,6 +40,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [newTask, setNewTask] = useState(emptyTask);
   const [search, setSearch] = useState('');
+  const [status, setStatus] = useState('All');
   const [dark, setDark] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
 
@@ -106,7 +110,8 @@ export default function App() {
     setEditingTask(null);
   };
 
-  const filtered = searchTasks(tasks, search);
+  const filtered = filterByStatus(searchTasks(tasks, search), status);
+  const filtering = search !== '' || status !== 'All';
 
   const theme = dark ? darkTheme : lightTheme;
 
@@ -149,6 +154,7 @@ export default function App() {
               >
                 <Text style={shared.buttonText}>Add Task</Text>
               </TouchableOpacity>
+              <ChipRow options={statuses} value={status} onChange={setStatus} theme={theme} />
             </>
           }
           keyboardShouldPersistTaps="handled"
@@ -167,7 +173,7 @@ export default function App() {
           contentContainerStyle={{ paddingHorizontal: 15, paddingVertical: 10 }}
           ListEmptyComponent={
             <Text style={[{ textAlign: 'center', marginTop: 20 }, { color: theme.textSecondary }]}>
-              {search ? 'No tasks found' : 'No tasks yet'}
+              {filtering ? 'No tasks found' : 'No tasks yet'}
             </Text>
           }
         />

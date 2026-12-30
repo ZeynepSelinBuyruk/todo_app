@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import { createTask, removeTask, searchTasks, toggleTask, updateTask } from '../src/tasks.js';
+import {
+  createTask,
+  filterByStatus,
+  removeTask,
+  searchTasks,
+  toggleTask,
+  updateTask,
+} from '../src/tasks.js';
 
 const tasks = [
   { id: '1', title: 'Buy milk', description: '', category: 'Personal', completed: false },
@@ -34,4 +41,10 @@ test('search looks at title, description and category', () => {
   assert.deepEqual(ids(searchTasks(tasks, 'lab')), ['2']);
   assert.deepEqual(ids(searchTasks(tasks, ' personal ')), ['1']);
   assert.deepEqual(ids(searchTasks(tasks, '')), ['1', '2']);
+});
+
+test('filter by status', () => {
+  assert.deepEqual(ids(filterByStatus(tasks, 'All')), ['1', '2']);
+  assert.deepEqual(ids(filterByStatus(tasks, 'Active')), ['1']);
+  assert.deepEqual(ids(filterByStatus(tasks, 'Done')), ['2']);
 });
