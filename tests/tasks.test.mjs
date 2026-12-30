@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert';
+import { createTask, removeTask, searchTasks, toggleTask, updateTask } from '../src/tasks.js';
+
+const tasks = [
+  { id: '1', title: 'Buy milk', description: '', category: 'Personal', completed: false },
+  { id: '2', title: 'Report', description: 'For the lab', category: 'School', completed: true },
+];
+const ids = (list) => list.map((t) => t.id);
+
+test('a new task is trimmed and not completed', () => {
+  const task = createTask({ title: ' Read ', description: ' Chapter 2 ', category: 'School' });
+  assert.equal(task.title, 'Read');
+  assert.equal(task.description, 'Chapter 2');
+  assert.equal(task.completed, false);
+});
+
+test('update changes only the chosen task', () => {
+  const next = updateTask(tasks, '1', { title: 'Buy bread ', description: '', category: 'Work' });
+  assert.equal(next[0].title, 'Buy bread');
+  assert.equal(next[0].category, 'Work');
+  assert.equal(next[1], tasks[1]);
+});
+
+test('toggle and remove', () => {
+  assert.equal(toggleTask(tasks, '1')[0].completed, true);
+  assert.equal(toggleTask(tasks, '2')[1].completed, false);
+  assert.deepEqual(ids(removeTask(tasks, '1')), ['2']);
+  assert.equal(tasks.length, 2);
+});
+
+test('search looks at title, description and category', () => {
+  assert.deepEqual(ids(searchTasks(tasks, 'MILK')), ['1']);
+  assert.deepEqual(ids(searchTasks(tasks, 'lab')), ['2']);
+  assert.deepEqual(ids(searchTasks(tasks, ' personal ')), ['1']);
+  assert.deepEqual(ids(searchTasks(tasks, '')), ['1', '2']);
+});

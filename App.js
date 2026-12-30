@@ -15,11 +15,18 @@ import {
   StatusBar,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  categories,
+  createTask,
+  defaultCategory,
+  removeTask,
+  searchTasks,
+  toggleTask,
+  updateTask,
+} from './src/tasks';
 
 const STORAGE_KEY = '@todo_tasks';
 const THEME_KEY = '@todo_theme';
-const categories = ['Work', 'School', 'Personal'];
-const defaultCategory = categories[0];
 
 const lightTheme = {
   background: '#f5f5f5',
@@ -96,34 +103,14 @@ export default function App() {
   };
 
   const addTask = () => {
-    const cleanTitle = title.trim();
-    const cleanDescription = description.trim();
-
-    if (!cleanTitle) {
+    if (!title.trim()) {
       Alert.alert('Error', 'Enter a title');
       return;
     }
-    setTasks([
-      {
-        id: Date.now().toString(),
-        title: cleanTitle,
-        description: cleanDescription,
-        category,
-        completed: false,
-      },
-      ...tasks,
-    ]);
+    setTasks([createTask({ title, description, category }), ...tasks]);
     setTitle('');
     setDescription('');
     setCategory(defaultCategory);
-  };
-
-  const toggleComplete = (id) => {
-    setTasks(
-      tasks.map((t) =>
-        t.id === id ? { ...t, completed: !t.completed } : t
-      )
-    );
   };
 
   const deleteTask = (id) => {
@@ -131,7 +118,7 @@ export default function App() {
       { text: 'Cancel', style: 'cancel' },
       {
         text: 'Delete',
-        onPress: () => setTasks(tasks.filter((t) => t.id !== id)),
+        onPress: () => setTasks(removeTask(tasks, id)),
         style: 'destructive',
       },
     ]);
@@ -154,35 +141,15 @@ export default function App() {
   };
 
   const saveEdit = () => {
-    const cleanTitle = title.trim();
-    const cleanDescription = description.trim();
-
-    if (!cleanTitle) {
+    if (!title.trim()) {
       Alert.alert('Error', 'Enter a title');
       return;
     }
-    setTasks(
-      tasks.map((t) =>
-        t.id === editingTask.id
-          ? {
-              ...t,
-              title: cleanTitle,
-              description: cleanDescription,
-              category,
-            }
-          : t
-      )
-    );
+    setTasks(updateTask(tasks, editingTask.id, { title, description, category }));
     closeEdit();
   };
 
-  const searchLower = search.toLowerCase();
-  const filtered = tasks.filter(
-    (t) =>
-      t.title.toLowerCase().includes(searchLower) ||
-      t.description.toLowerCase().includes(searchLower) ||
-      (t.category || '').toLowerCase().includes(searchLower)
-  );
+  const filtered = searchTasks(tasks, search);
 
   const theme = dark ? darkTheme : lightTheme;
 
@@ -297,7 +264,7 @@ export default function App() {
               ]}
             >
               <TouchableOpacity
-                onPress={() => toggleComplete(item.id)}
+                onPress={() => setTasks(toggleTask(tasks, item.id))}
                 style={styles.checkbox}
               >
                 <View
