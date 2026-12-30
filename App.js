@@ -17,6 +17,7 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const STORAGE_KEY = '@todo_tasks';
+const THEME_KEY = '@todo_theme';
 const categories = ['Work', 'School', 'Personal'];
 const defaultCategory = categories[0];
 
@@ -59,6 +60,9 @@ export default function App() {
 
   useEffect(() => {
     loadTasks();
+    AsyncStorage.getItem(THEME_KEY)
+      .then((stored) => setDark(stored === 'dark'))
+      .catch((e) => console.error('Theme load error:', e));
   }, []);
 
   useEffect(() => {
@@ -72,6 +76,13 @@ export default function App() {
     };
     saveToStorage();
   }, [tasks, loaded]);
+
+  const changeTheme = (value) => {
+    setDark(value);
+    AsyncStorage.setItem(THEME_KEY, value ? 'dark' : 'light').catch((e) =>
+      console.error('Theme save error:', e)
+    );
+  };
 
   const loadTasks = async () => {
     try {
@@ -181,7 +192,7 @@ export default function App() {
         <Text style={[styles.title, { color: theme.text }]}>My Tasks</Text>
         <Switch
           value={dark}
-          onValueChange={setDark}
+          onValueChange={changeTheme}
           trackColor={{ false: '#ccc', true: theme.primary }}
         />
       </View>
