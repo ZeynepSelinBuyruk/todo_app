@@ -21,8 +21,11 @@ A mobile to-do list built with React Native and Expo. Tasks are stored on the ph
 
 - Add, edit, complete and delete tasks, with a confirmation before deleting
 - Give each task a category: Work, School or Personal
+- Add a due date; overdue tasks are shown in red
 - Search by title, description or category
-- Switch between light and dark mode
+- Filter by status and category, and sort by due date
+- See how many tasks are left, and delete all completed ones at once
+- Switch between light and dark mode; the app remembers your choice
 - Tasks are still there after the app is closed
 
 ## Built with
@@ -48,7 +51,9 @@ npm start
 
 ## How it works
 
-The whole app is one component in `App.js`, with its state in React hooks. Each change to the task list is written to AsyncStorage as JSON, and the list is read back when the app starts.
+`App.js` holds the state in React hooks, and the parts of the screen are in `src/components/`. The functions that change, filter and sort the list are in `src/tasks.js`, separate from the screen, so they can be tested without a phone.
+
+Each change to the task list is written to AsyncStorage as JSON, and the list is read back when the app starts.
 
 A task looks like this:
 
@@ -58,12 +63,19 @@ A task looks like this:
   title: 'Go grocery shopping',
   description: 'Buy milk and bread',
   category: 'Personal',
+  dueDate: '2026-02-20', // empty when there is none
   completed: false
 }
 ```
 
+## Tests
+
+```bash
+npm test
+```
+
 ## Ideas for later
 
-- Due dates and reminders
-- Sorting and priorities
-- Remembering the chosen theme
+- Reminders for due dates
+- Priorities
+- A calendar for choosing the due date
