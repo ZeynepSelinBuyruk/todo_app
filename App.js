@@ -112,6 +112,17 @@ export default function App() {
     ]);
   };
 
+  const deleteCompleted = () => {
+    Alert.alert('Delete', `Remove completed tasks (${completedCount})?`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Delete',
+        onPress: () => setTasks(filterByStatus(tasks, 'Active')),
+        style: 'destructive',
+      },
+    ]);
+  };
+
   const saveEdit = (values) => {
     if (!canSave(values)) return;
     setTasks(updateTask(tasks, editingTask.id, values));
@@ -126,6 +137,7 @@ export default function App() {
     search !== '' || status !== 'All' || categoryFilter !== allCategories;
 
   const activeCount = filterByStatus(tasks, 'Active').length;
+  const completedCount = tasks.length - activeCount;
 
   const theme = dark ? darkTheme : lightTheme;
 
@@ -202,6 +214,15 @@ export default function App() {
           )}
           style={{ flex: 1 }}
           contentContainerStyle={{ paddingHorizontal: 15, paddingVertical: 10 }}
+          ListFooterComponent={
+            completedCount > 0 && (
+              <TouchableOpacity style={styles.clear} onPress={deleteCompleted}>
+                <Text style={{ color: theme.deleteButton, fontWeight: '600' }}>
+                  Delete completed tasks ({completedCount})
+                </Text>
+              </TouchableOpacity>
+            )
+          }
           ListEmptyComponent={
             <Text style={[{ textAlign: 'center', marginTop: 20 }, { color: theme.textSecondary }]}>
               {filtering ? 'No tasks found' : 'No tasks yet'}
@@ -238,4 +259,5 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   title: { fontSize: 24, fontWeight: 'bold', marginTop: 14 },
+  clear: { alignItems: 'center', padding: 12 },
 });
