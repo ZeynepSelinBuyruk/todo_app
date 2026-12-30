@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert';
 import {
+  allCategories,
   createTask,
+  filterByCategory,
   filterByStatus,
   removeTask,
   searchTasks,
@@ -47,4 +49,10 @@ test('filter by status', () => {
   assert.deepEqual(ids(filterByStatus(tasks, 'All')), ['1', '2']);
   assert.deepEqual(ids(filterByStatus(tasks, 'Active')), ['1']);
   assert.deepEqual(ids(filterByStatus(tasks, 'Done')), ['2']);
+});
+
+test('filter by category', () => {
+  assert.deepEqual(ids(filterByCategory(tasks, allCategories)), ['1', '2']);
+  assert.deepEqual(ids(filterByCategory(tasks, 'School')), ['2']);
+  assert.deepEqual(ids(filterByCategory(tasks, 'Work')), []);
 });

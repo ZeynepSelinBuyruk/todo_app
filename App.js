@@ -20,8 +20,11 @@ import TaskFields from './src/components/TaskFields';
 import TaskItem from './src/components/TaskItem';
 import { shared } from './src/styles';
 import {
+  allCategories,
+  categories,
   createTask,
   defaultCategory,
+  filterByCategory,
   filterByStatus,
   removeTask,
   searchTasks,
@@ -40,6 +43,7 @@ export default function App() {
   const [loaded, setLoaded] = useState(false);
   const [newTask, setNewTask] = useState(emptyTask);
   const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState(allCategories);
   const [status, setStatus] = useState('All');
   const [dark, setDark] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
@@ -110,8 +114,12 @@ export default function App() {
     setEditingTask(null);
   };
 
-  const filtered = filterByStatus(searchTasks(tasks, search), status);
-  const filtering = search !== '' || status !== 'All';
+  const filtered = filterByCategory(
+    filterByStatus(searchTasks(tasks, search), status),
+    categoryFilter
+  );
+  const filtering =
+    search !== '' || status !== 'All' || categoryFilter !== allCategories;
 
   const theme = dark ? darkTheme : lightTheme;
 
@@ -155,6 +163,12 @@ export default function App() {
                 <Text style={shared.buttonText}>Add Task</Text>
               </TouchableOpacity>
               <ChipRow options={statuses} value={status} onChange={setStatus} theme={theme} />
+              <ChipRow
+                options={[allCategories, ...categories]}
+                value={categoryFilter}
+                onChange={setCategoryFilter}
+                theme={theme}
+              />
             </>
           }
           keyboardShouldPersistTaps="handled"
