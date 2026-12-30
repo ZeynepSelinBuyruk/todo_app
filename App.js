@@ -48,6 +48,7 @@ const darkTheme = {
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [search, setSearch] = useState('');
@@ -61,6 +62,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!loaded) return; // do not overwrite saved tasks before they are read
     const saveToStorage = async () => {
       try {
         await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -69,14 +71,16 @@ export default function App() {
       }
     };
     saveToStorage();
-  }, [tasks]);
+  }, [tasks, loaded]);
 
   const loadTasks = async () => {
     try {
       const stored = await AsyncStorage.getItem(STORAGE_KEY);
       if (stored) setTasks(JSON.parse(stored));
+      setLoaded(true);
     } catch (e) {
       console.error('Load error:', e);
+      Alert.alert('Error', 'Saved tasks could not be read. New changes will not be saved.');
     }
   };
 
