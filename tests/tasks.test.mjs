@@ -10,6 +10,7 @@ import {
   isValidDate,
   removeTask,
   searchTasks,
+  sortTasks,
   today,
   toggleTask,
   updateTask,
@@ -81,4 +82,15 @@ test('a task is overdue from the day after its due date', () => {
   assert.equal(isOverdue({ ...task, completed: true }, '2026-03-16'), false);
   assert.equal(isOverdue({ completed: false }, '2026-03-16'), false);
   assert.equal(today(new Date(2026, 2, 5)), '2026-03-05');
+});
+
+test('sort by due date puts tasks without a date last', () => {
+  const list = [
+    { id: 'a', dueDate: '' },
+    { id: 'b', dueDate: '2026-05-01' },
+    { id: 'c' },
+    { id: 'd', dueDate: '2026-04-30' },
+  ];
+  assert.deepEqual(ids(sortTasks(list, 'Due date')), ['d', 'b', 'a', 'c']);
+  assert.deepEqual(ids(sortTasks(list, 'Newest first')), ['a', 'b', 'c', 'd']);
 });

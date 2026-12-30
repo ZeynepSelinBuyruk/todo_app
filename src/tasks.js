@@ -62,6 +62,14 @@ export const filterByCategory = (tasks, category) =>
     ? tasks
     : tasks.filter((t) => (t.category || defaultCategory) === category);
 
+export const sortOrders = ['Newest first', 'Due date'];
+
+// By due date: the closest first, tasks without a date at the end
+export const sortTasks = (tasks, order) =>
+  order === 'Due date'
+    ? [...tasks].sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'))
+    : tasks;
+
 export const searchTasks = (tasks, text) => {
   const search = text.trim().toLowerCase();
   return tasks.filter(

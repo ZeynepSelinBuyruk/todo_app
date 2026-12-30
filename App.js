@@ -29,6 +29,8 @@ import {
   filterByStatus,
   removeTask,
   searchTasks,
+  sortOrders,
+  sortTasks,
   statuses,
   toggleTask,
   updateTask,
@@ -47,6 +49,7 @@ export default function App() {
   const [categoryFilter, setCategoryFilter] = useState(allCategories);
   const [status, setStatus] = useState('All');
   const [dark, setDark] = useState(false);
+  const [sortOrder, setSortOrder] = useState(sortOrders[0]);
   const [editingTask, setEditingTask] = useState(null);
 
   useEffect(() => {
@@ -170,10 +173,16 @@ export default function App() {
                 onChange={setCategoryFilter}
                 theme={theme}
               />
+              <ChipRow
+                options={sortOrders}
+                value={sortOrder}
+                onChange={setSortOrder}
+                theme={theme}
+              />
             </>
           }
           keyboardShouldPersistTaps="handled"
-          data={filtered}
+          data={sortTasks(filtered, sortOrder)}
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <TaskItem
