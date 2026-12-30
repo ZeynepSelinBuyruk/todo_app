@@ -11,6 +11,8 @@ export default function ChipRow({ options, value, onChange, theme }) {
           <TouchableOpacity
             key={option}
             onPress={() => onChange(option)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: selected }}
             style={[
               styles.chip,
               {

@@ -14,6 +14,9 @@ export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
     >
       <TouchableOpacity
         onPress={onToggle}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: task.completed }}
+        accessibilityLabel={task.title}
         style={styles.checkbox}
       >
         <View
@@ -77,12 +80,16 @@ export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
       <View style={{ flexDirection: 'row', gap: 6 }}>
         <TouchableOpacity
           onPress={onEdit}
+          accessibilityRole="button"
+          accessibilityLabel={`Edit ${task.title}`}
           style={[styles.action, { backgroundColor: theme.editButton }]}
         >
           <Text style={{ color: '#fff', fontSize: 11 }}>Edit</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={onDelete}
+          accessibilityRole="button"
+          accessibilityLabel={`Delete ${task.title}`}
           style={[styles.action, { backgroundColor: theme.deleteButton }]}
         >
           <Text style={{ color: '#fff', fontSize: 11 }}>Delete</Text>

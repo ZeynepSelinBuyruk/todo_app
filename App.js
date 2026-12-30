@@ -153,6 +153,7 @@ export default function App() {
         <Switch
           value={dark}
           onValueChange={changeTheme}
+          accessibilityLabel="Dark mode"
           trackColor={{ false: '#ccc', true: theme.primary }}
         />
       </View>
@@ -174,6 +175,7 @@ export default function App() {
                   },
                 ]}
                 placeholder="Search..."
+                accessibilityLabel="Search tasks"
                 placeholderTextColor={theme.textSecondary}
                 value={search}
                 onChangeText={setSearch}

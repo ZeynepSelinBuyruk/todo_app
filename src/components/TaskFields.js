@@ -20,6 +20,7 @@ export default function TaskFields({ values, onChange, theme }) {
       <TextInput
         style={inputStyle}
         placeholder="Task..."
+        accessibilityLabel="Title"
         placeholderTextColor={theme.textSecondary}
         value={values.title}
         onChangeText={(title) => onChange({ ...values, title })}
@@ -27,6 +28,7 @@ export default function TaskFields({ values, onChange, theme }) {
       <TextInput
         style={[inputStyle, styles.description]}
         placeholder="Description..."
+        accessibilityLabel="Description"
         placeholderTextColor={theme.textSecondary}
         value={values.description}
         onChangeText={(description) => onChange({ ...values, description })}
