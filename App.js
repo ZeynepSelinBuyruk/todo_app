@@ -130,6 +130,14 @@ export default function App() {
     setModalVisible(true);
   };
 
+  const closeEdit = () => {
+    setModalVisible(false);
+    setEditingTask(null);
+    setTitle('');
+    setDescription('');
+    setCategory(defaultCategory);
+  };
+
   const saveEdit = () => {
     const cleanTitle = title.trim();
     const cleanDescription = description.trim();
@@ -150,11 +158,7 @@ export default function App() {
           : t
       )
     );
-    setModalVisible(false);
-    setEditingTask(null);
-    setTitle('');
-    setDescription('');
-    setCategory(defaultCategory);
+    closeEdit();
   };
 
   const searchLower = search.toLowerCase();
@@ -357,7 +361,7 @@ export default function App() {
         visible={modalVisible}
         transparent
         animationType="slide"
-        onRequestClose={() => setModalVisible(false)}
+        onRequestClose={closeEdit}
       >
         <View style={styles.modalOverlay}>
           <View style={[styles.modal, { backgroundColor: theme.cardBackground }]}>
@@ -425,7 +429,7 @@ export default function App() {
                   styles.button,
                   { backgroundColor: theme.textSecondary, flex: 1 },
                 ]}
-                onPress={() => setModalVisible(false)}
+                onPress={closeEdit}
               >
                 <Text style={styles.buttonText}>Cancel</Text>
               </TouchableOpacity>
