@@ -15,6 +15,7 @@ import {
   StatusBar,
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import TaskItem from './src/components/TaskItem';
 import {
   categories,
   createTask,
@@ -228,84 +229,15 @@ export default function App() {
       <FlatList
         data={filtered}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => {
-          const itemCategory = item.category || defaultCategory;
-
-          return (
-            <View
-              style={[
-                styles.taskItem,
-                { backgroundColor: theme.cardBackground },
-              ]}
-            >
-              <TouchableOpacity
-                onPress={() => setTasks(toggleTask(tasks, item.id))}
-                style={styles.checkbox}
-              >
-                <View
-                  style={[
-                    styles.checkboxInner,
-                    { borderColor: theme.border },
-                    item.completed && {
-                      backgroundColor: theme.primary,
-                      borderColor: theme.primary,
-                    },
-                  ]}
-                >
-                  {item.completed && <Text style={{ color: '#fff' }}>✓</Text>}
-                </View>
-              </TouchableOpacity>
-
-              <View style={{ flex: 1 }}>
-                <Text
-                  style={[
-                    styles.taskTitle,
-                    { color: theme.text },
-                    item.completed && { textDecorationLine: 'line-through', opacity: 0.6 },
-                  ]}
-                >
-                  {item.title}
-                </Text>
-                <View
-                  style={[
-                    styles.categoryTag,
-                    {
-                      backgroundColor: theme.inputBackground,
-                      borderColor: theme.border,
-                    },
-                  ]}
-                >
-                  <Text style={{ color: theme.textSecondary, fontSize: 12 }}>{itemCategory}</Text>
-                </View>
-                {item.description ? (
-                  <Text
-                    style={[
-                      { color: theme.textSecondary, fontSize: 13, marginTop: 4 },
-                      item.completed && { textDecorationLine: 'line-through', opacity: 0.6 },
-                    ]}
-                  >
-                    {item.description}
-                  </Text>
-                ) : null}
-              </View>
-
-              <View style={{ flexDirection: 'row', gap: 6 }}>
-                <TouchableOpacity
-                  onPress={() => editTask(item)}
-                  style={[styles.action, { backgroundColor: theme.editButton }]}
-                >
-                  <Text style={{ color: '#fff', fontSize: 11 }}>Edit</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => deleteTask(item.id)}
-                  style={[styles.action, { backgroundColor: theme.deleteButton }]}
-                >
-                  <Text style={{ color: '#fff', fontSize: 11 }}>Delete</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          );
-        }}
+        renderItem={({ item }) => (
+          <TaskItem
+            task={item}
+            theme={theme}
+            onToggle={() => setTasks(toggleTask(tasks, item.id))}
+            onEdit={() => editTask(item)}
+            onDelete={() => deleteTask(item.id)}
+          />
+        )}
         style={{ flex: 1, paddingHorizontal: 15, paddingVertical: 10 }}
         ListEmptyComponent={
           <Text style={[{ textAlign: 'center', marginTop: 20 }, { color: theme.textSecondary }]}>
@@ -436,14 +368,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 16,
   },
-  categoryTag: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 10,
-    borderWidth: 1,
-    marginTop: 6,
-  },
   button: {
     height: 45,
     borderRadius: 8,
@@ -452,29 +376,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   buttonText: { color: '#fff', fontWeight: '600', fontSize: 16 },
-  taskItem: {
-    flexDirection: 'row',
-    padding: 12,
-    marginBottom: 10,
-    borderRadius: 8,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
-  },
-  checkbox: { marginRight: 10 },
-  checkboxInner: {
-    width: 22,
-    height: 22,
-    borderWidth: 2,
-    borderRadius: 11,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  taskTitle: { fontSize: 16, fontWeight: '500' },
-  action: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: 5 },
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',
