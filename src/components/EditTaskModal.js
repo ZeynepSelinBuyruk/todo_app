@@ -9,6 +9,7 @@ export default function EditTaskModal({ task, theme, onSave, onClose }) {
     title: task.title,
     description: task.description,
     category: task.category || defaultCategory,
+    dueDate: task.dueDate || '',
   });
 
   return (

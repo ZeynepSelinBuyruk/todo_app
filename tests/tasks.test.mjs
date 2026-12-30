@@ -2,9 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert';
 import {
   allCategories,
+  checkTask,
   createTask,
   filterByCategory,
   filterByStatus,
+  isValidDate,
   removeTask,
   searchTasks,
   toggleTask,
@@ -18,7 +20,7 @@ const tasks = [
 const ids = (list) => list.map((t) => t.id);
 
 test('a new task is trimmed and not completed', () => {
-  const task = createTask({ title: ' Read ', description: ' Chapter 2 ', category: 'School' });
+  const task = createTask({ title: ' Read ', description: ' Chapter 2 ', category: 'School', dueDate: '' });
   assert.equal(task.title, 'Read');
   assert.equal(task.description, 'Chapter 2');
   assert.equal(task.completed, false);
@@ -55,4 +57,17 @@ test('filter by category', () => {
   assert.deepEqual(ids(filterByCategory(tasks, allCategories)), ['1', '2']);
   assert.deepEqual(ids(filterByCategory(tasks, 'School')), ['2']);
   assert.deepEqual(ids(filterByCategory(tasks, 'Work')), []);
+});
+
+test('only real dates are accepted', () => {
+  assert.equal(isValidDate('2028-02-29'), true);
+  for (const text of ['2026-02-29', '2026-13-01', '15.03.2026', '2026-3-5', '']) {
+    assert.equal(isValidDate(text), false, text);
+  }
+});
+
+test('a task needs a title, the due date is optional', () => {
+  assert.equal(checkTask({ title: 'Read', dueDate: '' }), null);
+  assert.equal(checkTask({ title: ' ', dueDate: '' }), 'Enter a title');
+  assert.match(checkTask({ title: 'Read', dueDate: 'tomorrow' }), /YYYY-MM-DD/);
 });

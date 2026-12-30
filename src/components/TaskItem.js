@@ -49,6 +49,11 @@ export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
         >
           <Text style={{ color: theme.textSecondary, fontSize: 12 }}>{task.category || defaultCategory}</Text>
         </View>
+        {task.dueDate ? (
+          <Text style={{ color: theme.textSecondary, fontSize: 13, marginTop: 4 }}>
+            Due {task.dueDate}
+          </Text>
+        ) : null}
         {task.description ? (
           <Text
             style={[

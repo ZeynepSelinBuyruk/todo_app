@@ -22,6 +22,7 @@ import { shared } from './src/styles';
 import {
   allCategories,
   categories,
+  checkTask,
   createTask,
   defaultCategory,
   filterByCategory,
@@ -36,7 +37,7 @@ import { darkTheme, lightTheme } from './src/theme';
 
 const STORAGE_KEY = '@todo_tasks';
 const THEME_KEY = '@todo_theme';
-const emptyTask = { title: '', description: '', category: defaultCategory };
+const emptyTask = { title: '', description: '', category: defaultCategory, dueDate: '' };
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
@@ -85,14 +86,14 @@ export default function App() {
     }
   };
 
-  const hasTitle = (values) => {
-    if (values.title.trim()) return true;
-    Alert.alert('Error', 'Enter a title');
-    return false;
+  const canSave = (values) => {
+    const problem = checkTask(values);
+    if (problem) Alert.alert('Error', problem);
+    return !problem;
   };
 
   const addTask = () => {
-    if (!hasTitle(newTask)) return;
+    if (!canSave(newTask)) return;
     setTasks([createTask(newTask), ...tasks]);
     setNewTask(emptyTask);
   };
@@ -109,7 +110,7 @@ export default function App() {
   };
 
   const saveEdit = (values) => {
-    if (!hasTitle(values)) return;
+    if (!canSave(values)) return;
     setTasks(updateTask(tasks, editingTask.id, values));
     setEditingTask(null);
   };

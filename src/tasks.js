@@ -4,18 +4,33 @@
 export const categories = ['Work', 'School', 'Personal'];
 export const defaultCategory = categories[0];
 
-export const createTask = ({ title, description, category }) => ({
+// Dates are kept as text, such as 2026-03-15. An empty text means no due date.
+export const isValidDate = (text) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const date = new Date(`${text}T00:00:00Z`);
+  return !isNaN(date) && date.toISOString().startsWith(text); // refuses 2026-02-30
+};
+
+// Returns what is wrong with the values, or null when they can be saved
+export const checkTask = ({ title, dueDate }) => {
+  if (!title.trim()) return 'Enter a title';
+  if (dueDate && !isValidDate(dueDate)) return 'Enter the due date as YYYY-MM-DD';
+  return null;
+};
+
+export const createTask = ({ title, description, category, dueDate }) => ({
   id: Date.now().toString(),
   title: title.trim(),
   description: description.trim(),
   category,
+  dueDate,
   completed: false,
 });
 
-export const updateTask = (tasks, id, { title, description, category }) =>
+export const updateTask = (tasks, id, { title, description, category, dueDate }) =>
   tasks.map((t) =>
     t.id === id
-      ? { ...t, title: title.trim(), description: description.trim(), category }
+      ? { ...t, title: title.trim(), description: description.trim(), category, dueDate }
       : t
   );
 

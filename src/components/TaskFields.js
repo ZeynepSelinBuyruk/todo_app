@@ -32,6 +32,14 @@ export default function TaskFields({ values, onChange, theme }) {
         onChangeText={(description) => onChange({ ...values, description })}
         multiline
       />
+      <TextInput
+        style={inputStyle}
+        placeholder="Due date (YYYY-MM-DD)"
+        placeholderTextColor={theme.textSecondary}
+        value={values.dueDate}
+        onChangeText={(dueDate) => onChange({ ...values, dueDate: dueDate.trim() })}
+        maxLength={10}
+      />
       <Text style={[styles.label, { color: theme.text }]}>Category</Text>
       <ChipRow
         options={categories}
