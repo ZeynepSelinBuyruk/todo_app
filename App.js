@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import ChipRow from './src/components/ChipRow';
+import Collapsible from './src/components/Collapsible';
 import EditTaskModal from './src/components/EditTaskModal';
 import TaskFields from './src/components/TaskFields';
 import TaskItem from './src/components/TaskItem';
@@ -180,13 +181,15 @@ export default function App() {
                 value={search}
                 onChangeText={setSearch}
               />
-              <TaskFields values={newTask} onChange={setNewTask} theme={theme} />
-              <TouchableOpacity
-                style={[shared.button, { backgroundColor: theme.primary }]}
-                onPress={addTask}
-              >
-                <Text style={shared.buttonText}>Add Task</Text>
-              </TouchableOpacity>
+              <Collapsible title="New task" theme={theme}>
+                <TaskFields values={newTask} onChange={setNewTask} theme={theme} />
+                <TouchableOpacity
+                  style={[shared.button, { backgroundColor: theme.primary }]}
+                  onPress={addTask}
+                >
+                  <Text style={shared.buttonText}>Add Task</Text>
+                </TouchableOpacity>
+              </Collapsible>
               <ChipRow options={statuses} value={status} onChange={setStatus} theme={theme} />
               <ChipRow
                 options={[allCategories, ...categories]}
