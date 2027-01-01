@@ -130,6 +130,12 @@ export default function App() {
     setEditingTask(null);
   };
 
+  const clearFilters = () => {
+    setSearch('');
+    setStatus('All');
+    setCategoryFilter(allCategories);
+  };
+
   const filtered = filterByCategory(
     filterByStatus(searchTasks(tasks, search), status),
     categoryFilter
@@ -237,9 +243,16 @@ export default function App() {
             )
           }
           ListEmptyComponent={
-            <Text style={[{ textAlign: 'center', marginTop: 20 }, { color: theme.textSecondary }]}>
-              {filtering ? 'No tasks found' : 'No tasks yet'}
-            </Text>
+            <View style={styles.empty}>
+              <Text style={{ color: theme.textSecondary }}>
+                {filtering ? 'No tasks found' : 'No tasks yet'}
+              </Text>
+              {filtering && (
+                <TouchableOpacity onPress={clearFilters} accessibilityRole="button">
+                  <Text style={{ color: theme.primary, fontWeight: '600' }}>Show all tasks</Text>
+                </TouchableOpacity>
+              )}
+            </View>
           }
         />
       </KeyboardAvoidingView>
@@ -272,5 +285,6 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   title: { fontSize: 24, fontWeight: 'bold', marginTop: 14 },
+  empty: { alignItems: 'center', marginTop: 20, gap: 10 },
   clear: { alignItems: 'center', padding: 12 },
 });
