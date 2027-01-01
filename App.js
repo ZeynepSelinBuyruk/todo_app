@@ -137,6 +137,12 @@ export default function App() {
   const filtering =
     search !== '' || status !== 'All' || categoryFilter !== allCategories;
 
+  // The title tells which filters are on, also when they are hidden
+  const activeFilters = [status, categoryFilter].filter(
+    (option) => option !== 'All' && option !== allCategories
+  );
+  const filterTitle = ['Filter and sort', ...activeFilters].join(' · ');
+
   const activeCount = filterByStatus(tasks, 'Active').length;
   const completedCount = tasks.length - activeCount;
 
@@ -190,19 +196,21 @@ export default function App() {
                   <Text style={shared.buttonText}>Add Task</Text>
                 </TouchableOpacity>
               </Collapsible>
-              <ChipRow options={statuses} value={status} onChange={setStatus} theme={theme} />
-              <ChipRow
-                options={[allCategories, ...categories]}
-                value={categoryFilter}
-                onChange={setCategoryFilter}
-                theme={theme}
-              />
-              <ChipRow
-                options={sortOrders}
-                value={sortOrder}
-                onChange={setSortOrder}
-                theme={theme}
-              />
+              <Collapsible title={filterTitle} theme={theme}>
+                <ChipRow options={statuses} value={status} onChange={setStatus} theme={theme} />
+                <ChipRow
+                  options={[allCategories, ...categories]}
+                  value={categoryFilter}
+                  onChange={setCategoryFilter}
+                  theme={theme}
+                />
+                <ChipRow
+                  options={sortOrders}
+                  value={sortOrder}
+                  onChange={setSortOrder}
+                  theme={theme}
+                />
+              </Collapsible>
             </>
           }
           keyboardShouldPersistTaps="handled"
