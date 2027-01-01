@@ -1,6 +1,7 @@
 import React from 'react';
 import { StyleSheet, Text, TextInput } from 'react-native';
 import ChipRow from './ChipRow';
+import DatePicker from './DatePicker';
 import { shared } from '../styles';
 import { categories } from '../tasks';
 
@@ -34,13 +35,10 @@ export default function TaskFields({ values, onChange, theme }) {
         onChangeText={(description) => onChange({ ...values, description })}
         multiline
       />
-      <TextInput
-        style={inputStyle}
-        placeholder="Due date (YYYY-MM-DD)"
-        placeholderTextColor={theme.textSecondary}
+      <DatePicker
         value={values.dueDate}
-        onChangeText={(dueDate) => onChange({ ...values, dueDate: dueDate.trim() })}
-        maxLength={10}
+        onChange={(dueDate) => onChange({ ...values, dueDate })}
+        theme={theme}
       />
       <Text style={[styles.label, { color: theme.text }]}>Category</Text>
       <ChipRow
