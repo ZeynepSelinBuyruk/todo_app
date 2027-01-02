@@ -23,9 +23,10 @@ const tasks = [
 const ids = (list) => list.map((t) => t.id);
 
 test('a new task is trimmed and not completed', () => {
-  const task = createTask({ title: ' Read ', description: ' Chapter 2 ', category: 'School', dueDate: '' });
+  const task = createTask({ title: ' Read ', description: ' Chapter 2 ', category: 'School', priority: 'High', dueDate: '' });
   assert.equal(task.title, 'Read');
   assert.equal(task.description, 'Chapter 2');
+  assert.equal(task.priority, 'High');
   assert.equal(task.completed, false);
 });
 

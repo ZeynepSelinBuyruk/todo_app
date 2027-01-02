@@ -4,6 +4,9 @@
 export const categories = ['Work', 'School', 'Personal'];
 export const defaultCategory = categories[0];
 
+export const priorities = ['High', 'Normal', 'Low'];
+export const defaultPriority = 'Normal';
+
 // Dates are kept as text, such as 2026-03-15. An empty text means no due date.
 export const isValidDate = (text) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
@@ -29,19 +32,20 @@ export const checkTask = ({ title, dueDate }) => {
   return null;
 };
 
-export const createTask = ({ title, description, category, dueDate }) => ({
+export const createTask = ({ title, description, category, priority, dueDate }) => ({
   id: Date.now().toString(),
   title: title.trim(),
   description: description.trim(),
   category,
+  priority,
   dueDate,
   completed: false,
 });
 
-export const updateTask = (tasks, id, { title, description, category, dueDate }) =>
+export const updateTask = (tasks, id, values) =>
   tasks.map((t) =>
     t.id === id
-      ? { ...t, title: title.trim(), description: description.trim(), category, dueDate }
+      ? { ...t, ...values, title: values.title.trim(), description: values.description.trim() }
       : t
   );
 

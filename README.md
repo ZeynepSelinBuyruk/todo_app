@@ -21,6 +21,7 @@ A mobile to-do list built with React Native and Expo. Tasks are stored on the ph
 
 - Add, edit, complete and delete tasks, with a confirmation before deleting
 - Give each task a category: Work, School or Personal
+- Mark what matters with a high, normal or low priority
 - Pick a due date from a calendar; overdue tasks are shown in red
 - Search by title, description or category
 - Filter by status and category, and sort by due date
@@ -63,6 +64,7 @@ A task looks like this:
   title: 'Go grocery shopping',
   description: 'Buy milk and bread',
   category: 'Personal',
+  priority: 'Normal', // or 'High', 'Low'
   dueDate: '2026-02-20', // empty when there is none
   completed: false
 }
@@ -77,5 +79,4 @@ npm test
 ## Ideas for later
 
 - Reminders for due dates
-- Priorities
 - Repeating tasks

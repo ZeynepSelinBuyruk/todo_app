@@ -3,7 +3,7 @@ import { StyleSheet, Text, TextInput } from 'react-native';
 import ChipRow from './ChipRow';
 import DatePicker from './DatePicker';
 import { shared } from '../styles';
-import { categories } from '../tasks';
+import { categories, priorities } from '../tasks';
 
 // The inputs of a task, used for adding and for editing
 export default function TaskFields({ values, onChange, theme }) {
@@ -45,6 +45,13 @@ export default function TaskFields({ values, onChange, theme }) {
         options={categories}
         value={values.category}
         onChange={(category) => onChange({ ...values, category })}
+        theme={theme}
+      />
+      <Text style={[styles.label, { color: theme.text }]}>Priority</Text>
+      <ChipRow
+        options={priorities}
+        value={values.priority}
+        onChange={(priority) => onChange({ ...values, priority })}
         theme={theme}
       />
     </>

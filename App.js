@@ -26,6 +26,7 @@ import {
   checkTask,
   createTask,
   defaultCategory,
+  defaultPriority,
   filterByCategory,
   filterByStatus,
   removeTask,
@@ -40,7 +41,13 @@ import { darkTheme, lightTheme } from './src/theme';
 
 const STORAGE_KEY = '@todo_tasks';
 const THEME_KEY = '@todo_theme';
-const emptyTask = { title: '', description: '', category: defaultCategory, dueDate: '' };
+const emptyTask = {
+  title: '',
+  description: '',
+  category: defaultCategory,
+  priority: defaultPriority,
+  dueDate: '',
+};
 
 export default function App() {
   const [tasks, setTasks] = useState([]);

@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { defaultCategory, isOverdue } from '../tasks';
+import { defaultCategory, defaultPriority, isOverdue } from '../tasks';
 
 export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
   const overdue = isOverdue(task);
@@ -52,7 +52,10 @@ export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
             },
           ]}
         >
-          <Text style={{ color: theme.textSecondary, fontSize: 12 }}>{task.category || defaultCategory}</Text>
+          <Text style={{ color: theme.textSecondary, fontSize: 12 }}>
+            {task.category || defaultCategory}
+            {(task.priority || defaultPriority) !== defaultPriority && ` · ${task.priority} priority`}
+          </Text>
         </View>
         {task.dueDate ? (
           <Text

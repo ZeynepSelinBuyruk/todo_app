@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import TaskFields from './TaskFields';
 import { shared } from '../styles';
-import { defaultCategory } from '../tasks';
+import { defaultCategory, defaultPriority } from '../tasks';
 
 export default function EditTaskModal({ task, theme, onSave, onClose }) {
   const [values, setValues] = useState({
     title: task.title,
     description: task.description,
     category: task.category || defaultCategory,
+    priority: task.priority || defaultPriority,
     dueDate: task.dueDate || '',
   });
 
