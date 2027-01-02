@@ -66,13 +66,22 @@ export const filterByCategory = (tasks, category) =>
     ? tasks
     : tasks.filter((t) => (t.category || defaultCategory) === category);
 
-export const sortOrders = ['Newest first', 'Due date'];
+export const sortOrders = ['Newest first', 'Due date', 'Priority'];
 
-// By due date: the closest first, tasks without a date at the end
-export const sortTasks = (tasks, order) =>
-  order === 'Due date'
-    ? [...tasks].sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'))
-    : tasks;
+// The closest date first, tasks without a date at the end
+const byDueDate = (a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999');
+
+// Tasks saved before priorities existed count as normal
+const priorityRank = (task) => priorities.indexOf(task.priority || defaultPriority);
+
+export const sortTasks = (tasks, order) => {
+  if (order === 'Due date') return [...tasks].sort(byDueDate);
+  // The closer date comes first when the priority is the same
+  if (order === 'Priority') {
+    return [...tasks].sort((a, b) => priorityRank(a) - priorityRank(b) || byDueDate(a, b));
+  }
+  return tasks;
+};
 
 export const searchTasks = (tasks, text) => {
   const search = text.trim().toLowerCase();

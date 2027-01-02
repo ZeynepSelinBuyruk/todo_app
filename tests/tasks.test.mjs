@@ -95,3 +95,14 @@ test('sort by due date puts tasks without a date last', () => {
   assert.deepEqual(ids(sortTasks(list, 'Due date')), ['d', 'b', 'a', 'c']);
   assert.deepEqual(ids(sortTasks(list, 'Newest first')), ['a', 'b', 'c', 'd']);
 });
+
+test('sort by priority, and by due date within the same priority', () => {
+  const list = [
+    { id: 'low', priority: 'Low', dueDate: '2026-01-01' },
+    { id: 'old task' },
+    { id: 'high later', priority: 'High', dueDate: '2026-05-02' },
+    { id: 'normal', priority: 'Normal', dueDate: '2026-05-01' },
+    { id: 'high sooner', priority: 'High', dueDate: '2026-05-01' },
+  ];
+  assert.deepEqual(ids(sortTasks(list, 'Priority')), ['high sooner', 'high later', 'normal', 'old task', 'low']);
+});

@@ -24,7 +24,7 @@ A mobile to-do list built with React Native and Expo. Tasks are stored on the ph
 - Mark what matters with a high, normal or low priority
 - Pick a due date from a calendar; overdue tasks are shown in red
 - Search by title, description or category
-- Filter by status and category, and sort by due date
+- Filter by status and category, and sort by due date or priority
 - See how many tasks are left, and delete all completed ones at once
 - Switch between light and dark mode; the app remembers your choice
 - Tasks are still there after the app is closed
