@@ -106,3 +106,19 @@ test('sort by priority, and by due date within the same priority', () => {
   ];
   assert.deepEqual(ids(sortTasks(list, 'Priority')), ['high sooner', 'high later', 'normal', 'old task', 'low']);
 });
+
+test('completing a repeating task adds the next one', () => {
+  const list = [{ id: '1', title: 'Water', dueDate: '2026-03-10', repeat: 'Weekly', completed: false }];
+  const [next, done] = toggleTask(list, '1', '2026-03-10');
+  assert.deepEqual([next.dueDate, next.repeat, next.completed], ['2026-03-17', 'Weekly', false]);
+  assert.notEqual(next.id, '1');
+  assert.deepEqual([done.id, done.completed, done.repeat], ['1', true, 'Never']);
+  // Unchecking and checking the old one again adds nothing
+  const again = toggleTask(toggleTask([next, done], '1', '2026-03-10'), '1', '2026-03-10');
+  assert.equal(again.length, 2);
+});
+
+test('only a task with a due date can repeat', () => {
+  assert.match(checkTask({ title: 'Water', dueDate: '', repeat: 'Daily' }), /due date/);
+  assert.equal(checkTask({ title: 'Water', dueDate: '2026-03-10', repeat: 'Daily' }), null);
+});

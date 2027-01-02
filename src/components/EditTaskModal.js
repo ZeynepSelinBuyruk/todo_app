@@ -11,6 +11,7 @@ export default function EditTaskModal({ task, theme, onSave, onClose }) {
     category: task.category || defaultCategory,
     priority: task.priority || defaultPriority,
     dueDate: task.dueDate || '',
+    repeat: task.repeat || 'Never',
   });
 
   return (

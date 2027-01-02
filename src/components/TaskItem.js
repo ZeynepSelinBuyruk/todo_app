@@ -66,6 +66,7 @@ export default function TaskItem({ task, theme, onToggle, onEdit, onDelete }) {
             }}
           >
             {overdue ? 'Overdue since' : 'Due'} {task.dueDate}
+            {task.repeat && task.repeat !== 'Never' && ` · ${task.repeat.toLowerCase()}`}
           </Text>
         ) : null}
         {task.description ? (

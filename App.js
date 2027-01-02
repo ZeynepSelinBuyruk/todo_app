@@ -47,6 +47,7 @@ const emptyTask = {
   category: defaultCategory,
   priority: defaultPriority,
   dueDate: '',
+  repeat: 'Never',
 };
 
 export default function App() {

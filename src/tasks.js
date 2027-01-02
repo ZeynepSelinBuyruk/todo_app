@@ -1,3 +1,5 @@
+import { nextDueDate } from './repeat.js';
+
 // Everything that changes or filters the task list.
 // The functions return a new list and leave the old one unchanged.
 
@@ -26,19 +28,21 @@ export const isOverdue = (task, day = today()) =>
   Boolean(task.dueDate) && !task.completed && task.dueDate < day;
 
 // Returns what is wrong with the values, or null when they can be saved
-export const checkTask = ({ title, dueDate }) => {
+export const checkTask = ({ title, dueDate, repeat }) => {
   if (!title.trim()) return 'Enter a title';
   if (dueDate && !isValidDate(dueDate)) return 'Enter the due date as YYYY-MM-DD';
+  if (repeat && repeat !== 'Never' && !dueDate) return 'Pick a due date for a repeating task';
   return null;
 };
 
-export const createTask = ({ title, description, category, priority, dueDate }) => ({
+export const createTask = ({ title, description, category, priority, dueDate, repeat }) => ({
   id: Date.now().toString(),
   title: title.trim(),
   description: description.trim(),
   category,
   priority,
   dueDate,
+  repeat,
   completed: false,
 });
 
@@ -49,8 +53,16 @@ export const updateTask = (tasks, id, values) =>
       : t
   );
 
-export const toggleTask = (tasks, id) =>
-  tasks.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t));
+// Completing a repeating task adds the next one. The completed one stops repeating,
+// so that checking it again does not add another copy.
+export const toggleTask = (tasks, id, day = today()) =>
+  tasks.flatMap((t) => {
+    if (t.id !== id) return [t];
+    const toggled = { ...t, completed: !t.completed };
+    if (t.completed || !t.dueDate || !t.repeat || t.repeat === 'Never') return [toggled];
+    const next = { ...t, id: Date.now().toString(), dueDate: nextDueDate(t.dueDate, t.repeat, day) };
+    return [next, { ...toggled, repeat: 'Never' }];
+  });
 
 export const removeTask = (tasks, id) => tasks.filter((t) => t.id !== id);
 

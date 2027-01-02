@@ -3,6 +3,7 @@ import { StyleSheet, Text, TextInput } from 'react-native';
 import ChipRow from './ChipRow';
 import DatePicker from './DatePicker';
 import { shared } from '../styles';
+import { repeatOptions } from '../repeat';
 import { categories, priorities } from '../tasks';
 
 // The inputs of a task, used for adding and for editing
@@ -37,9 +38,23 @@ export default function TaskFields({ values, onChange, theme }) {
       />
       <DatePicker
         value={values.dueDate}
-        onChange={(dueDate) => onChange({ ...values, dueDate })}
+        // Only a task with a date can repeat
+        onChange={(dueDate) =>
+          onChange({ ...values, dueDate, repeat: dueDate ? values.repeat : 'Never' })
+        }
         theme={theme}
       />
+      {values.dueDate !== '' && (
+        <>
+          <Text style={[styles.label, { color: theme.text }]}>Repeat</Text>
+          <ChipRow
+            options={repeatOptions}
+            value={values.repeat}
+            onChange={(repeat) => onChange({ ...values, repeat })}
+            theme={theme}
+          />
+        </>
+      )}
       <Text style={[styles.label, { color: theme.text }]}>Category</Text>
       <ChipRow
         options={categories}
