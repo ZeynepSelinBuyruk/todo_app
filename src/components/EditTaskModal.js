@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import TaskFields from './TaskFields';
 import { shared } from '../styles';
 import { defaultCategory, defaultPriority } from '../tasks';
@@ -19,7 +19,9 @@ export default function EditTaskModal({ task, theme, onSave, onClose }) {
       <View style={styles.overlay}>
         <View style={[styles.modal, { backgroundColor: theme.cardBackground }]}>
           <Text style={[styles.title, { color: theme.text }]}>Edit Task</Text>
-          <TaskFields values={values} onChange={setValues} theme={theme} />
+          <ScrollView keyboardShouldPersistTaps="handled">
+            <TaskFields values={values} onChange={setValues} theme={theme} />
+          </ScrollView>
           <View style={styles.buttons}>
             <TouchableOpacity
               style={[shared.button, { backgroundColor: theme.textSecondary, flex: 1 }]}
@@ -47,7 +49,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  modal: { width: '85%', borderRadius: 12, padding: 20 },
+  modal: { width: '85%', maxHeight: '90%', borderRadius: 12, padding: 20 },
   title: { fontSize: 20, fontWeight: 'bold', marginBottom: 15, textAlign: 'center' },
   buttons: { flexDirection: 'row', gap: 10 },
 });
