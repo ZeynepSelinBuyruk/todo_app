@@ -78,6 +78,8 @@ A task looks like this:
 npm test
 ```
 
+They also run on GitHub after every push.
+
 ## Ideas for later
 
 - Reminders for due dates
